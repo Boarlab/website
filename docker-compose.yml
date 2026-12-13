@@ -1,0 +1,21 @@
+# Local preview:   docker compose up        → http://localhost:4000 (live reload)
+# One-off build:   docker compose run --rm jekyll bundle exec jekyll build   → ./_site
+services:
+  jekyll:
+    image: ruby:3.3
+    # Run as your user so files created in the repo (Gemfile.lock, _site/) aren't owned by root.
+    # Export UID/GID first if yours aren't 1000:  export UID GID=$(id -g)
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /srv/jekyll
+    environment:
+      HOME: /tmp
+      BUNDLE_PATH: /srv/jekyll/vendor/bundle   # gems cached in the repo (git-ignored) between runs
+      JEKYLL_ENV: development
+    command: >
+      sh -c "bundle install &&
+             bundle exec jekyll serve --host 0.0.0.0 --livereload --force_polling"
+    ports:
+      - "4000:4000"     # site
+      - "35729:35729"   # live reload
+    volumes:
+      - .:/srv/jekyll
