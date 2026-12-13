@@ -1,0 +1,23 @@
+{%- comment -%}
+  Maps one theme from _data/brand.yml onto the minimalist theme's CSS variables.
+  Usage: include brand-css-vars.liquid with theme=site.data.brand.themes.dark (or .light)
+  Links use the accent color and turn to the text color on hover.
+{%- endcomment -%}
+{%- assign c = include.theme -%}
+  --clr-bg: {{ c.background }};
+  --clr-text: {{ c.text }};
+  --clr-h1-and-bold: {{ c.text }};
+  --clr-h2: {{ c.text }};
+  --clr-h-3-6: {{ c.muted }};
+  --clr-a-text: {{ c.accent }};
+  --clr-a-text-hvr: {{ c.text }};
+  --clr-small-in-a: {{ c.muted }};
+  --clr-splitter-blockquote-and-section: {{ c.border }};
+  --clr-code-text: {{ c.text }};
+  --clr-code-bg: {{ c.surface }};
+  --clr-code-border: {{ c.border }};
+  --clr-table-header-and-dt: {{ c.text }};
+  --clr-kbd-bg: {{ c.surface }};
+  --clr-kbd-border: {{ c.border }};
+  --clr-kbd-border-bottom-and-shadow: {{ c.border }};
+  --clr-kbd-text: {{ c.text }};

@@ -1,0 +1,52 @@
+---
+# Overrides the theme's style.scss. Colors are read from _data/brand.yml.
+---
+
+@use "jekyll-theme-minimalist";
+
+{% assign t = site.data.brand.themes %}
+{% case site.color-scheme %}
+{% when "dark" %}
+:root { color-scheme: dark; {% include brand-css-vars.liquid theme=t.dark %} }
+{% when "light" %}
+:root { color-scheme: light; {% include brand-css-vars.liquid theme=t.light %} }
+{% else %}
+:root { color-scheme: light dark; {% include brand-css-vars.liquid theme=t.light %} }
+@media screen and (prefers-color-scheme: dark) {
+  :root { {% include brand-css-vars.liquid theme=t.dark %} }
+}
+{% endcase %}
+
+// Typography
+body {
+  font-family: "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+// Sidebar title doubles as the wordmark.
+.sidebar header h1 {
+  font-size: 34px;
+}
+
+// Sidebar logo (the theme rounds the corners; the badge is already round).
+.img-circle {
+  width: 140px;
+  height: auto;
+  border-radius: 0;
+  margin-bottom: 10px;
+}
+
+// Project logos on the home page. The logo is the section heading (its alt text is the
+// heading text), written as raw HTML so kramdown leaves it alone.
+.project-logo {
+  margin: 0 0 20px;
+  line-height: 0;
+}
+
+.project-logo img {
+  display: block;
+}

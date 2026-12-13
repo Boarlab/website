@@ -1,0 +1,145 @@
+# Boarlab brand metadata.
+# Jekyll loads this as `site.data.brand`, for example {{ site.data.brand.themes.dark.accent }}.
+# Replaces the logo, palette and font sections of source/evening-sky-dark-boar.json (v1.0) in Boarlab/brand,
+# which still describes the earlier seal design.
+
+name: Boarlab
+version: "2.0"
+updated: 2026-12-13
+
+source:
+  painting: Chasse au sanglier (boar hunt)
+  artist: Jan Weenix
+  file: "Boarlab/brand: source/chasse-au-sanglier-jan-weenix-4405.webp"
+  method: >-
+    Median color of hand-picked regions of the painting. A k-means clustering
+    (k = 10) of the whole image was used to check that no major color was missed.
+
+# Colors sampled from the painting. `paper` is the only derived color.
+palette:
+  sky_blue:     { hex: "#4279A3", rgb: [66, 121, 163],  source: Top of the sky }
+  haze:         { hex: "#A5BBB1", rgb: [165, 187, 177], source: Middle of the sky }
+  pale_sky:     { hex: "#D5D6B5", rgb: [213, 214, 181], source: Sky above the clouds }
+  horizon_gold: { hex: "#D0A75C", rgb: [208, 167, 92],  source: Sunset glow behind the mountain }
+  mountain:     { hex: "#626859", rgb: [98, 104, 89],   source: Distant mountain }
+  oak:          { hex: "#62512F", rgb: [98, 81, 47],    source: Trees on the right }
+  dark_woods:   { hex: "#3A341F", rgb: [58, 52, 31],    source: Trees on the left }
+  bristle:      { hex: "#3E3422", rgb: [62, 52, 34],    source: "Boar's flank (almost the same as dark_woods)" }
+  boar_black:   { hex: "#1A1814", rgb: [26, 24, 20],    source: "Boar's head" }
+  hound_cream:  { hex: "#CFBF9A", rgb: [207, 191, 154], source: "White hound's back" }
+  hound_tan:    { hex: "#87692E", rgb: [135, 105, 46],  source: "Hound's ear and head patch" }
+  leather:      { hex: "#653E25", rgb: [101, 62, 37],   source: Game bag on the ledge }
+  ledge_stone:  { hex: "#896F5A", rgb: [137, 111, 90],  source: Stone ledge }
+  paper:        { hex: "#F1ECE1", rgb: [241, 236, 225], source: "Derived: hound_cream mixed 70% toward white", derived: true }
+
+# Color roles per theme. Contrast ratios are WCAG 2.x, against background / surface.
+# Needed: 4.5 for body text, 3.0 for large text and interface parts.
+themes:
+  dark:
+    background: "#1A1814"   # boar_black
+    surface:    "#3A341F"   # dark_woods
+    border:     "#62512F"   # oak
+    text:       "#D5D6B5"   # pale_sky
+    muted:      "#A5BBB1"   # haze
+    accent:     "#D0A75C"   # horizon_gold
+    on_accent:  "#1A1814"   # boar_black, button labels
+    secondary:  "#4279A3"   # sky_blue
+    contrast:
+      text:      { background: 11.91, surface: 8.35 }
+      muted:     { background: 8.73,  surface: 6.12 }
+      accent:    { background: 7.90,  surface: 5.54 }
+      on_accent: 7.90
+      secondary: { background: 3.79,  surface: 2.66 }
+      border:    { background: 2.31,  surface: 1.62 }
+    notes:
+      - secondary (sky_blue) is for graphics and large text only, and fails 3:1 on surface.
+      - border (oak) is fine for card edges but too faint to outline a button; use ledge_stone (#896F5A, 3.79:1) for outlined controls.
+  light:
+    background: "#F1ECE1"   # paper
+    surface:    "#D5D6B5"   # pale_sky
+    border:     "#896F5A"   # ledge_stone
+    text:       "#1A1814"   # boar_black
+    muted:      "#62512F"   # oak
+    accent:     "#653E25"   # leather
+    on_accent:  "#F1ECE1"   # paper, button labels
+    secondary:  "#4279A3"   # sky_blue
+    contrast:
+      text:      { background: 15.05, surface: 11.91 }
+      muted:     { background: 6.51,  surface: 5.16 }
+      accent:    { background: 7.86,  surface: 6.22 }
+      on_accent: 7.86
+      secondary: { background: 3.97,  surface: 3.14 }
+      border:    { background: 3.97,  surface: 3.15 }
+    notes:
+      - secondary (sky_blue) is for graphics and large text only.
+
+typography:
+  display:
+    family: Libre Caslon Text
+    weights: [400, 700]
+    use: Wordmark and headings
+  body:
+    family: Libre Franklin
+    weights: [400, 500, 600]
+    use: Body text and interface
+  wordmark:
+    text: Boarlab
+    case: capitalized
+    family: Libre Caslon Text
+    weight: 400
+  notes: >-
+    EB Garamond (in the v1.0 spec) is not installed in the design environment.
+    Libre Caslon Text was picked over Cochineal, IM FELL English, Libertinus Serif,
+    ETbb and Playfair Display.
+
+logo:
+  concept: Evening-sky badge, a dark cloven hoof print against the sky from the painting
+  master: assets/images/brand/logo-dark.svg
+  canvas: 1024
+  sky:
+    shape: circle
+    radius: 400
+    gradient:   # top to bottom
+      - { offset: 0.00, color: "#4279A3" }   # sky_blue
+      - { offset: 0.45, color: "#A5BBB1" }   # haze
+      - { offset: 0.75, color: "#D5D6B5" }   # pale_sky
+      - { offset: 1.00, color: "#D0A75C" }   # horizon_gold
+  ring:
+    radius: 420
+    width: 16
+    color: { dark: "#D0A75C", light: "#1A1814" }
+  hoof:
+    toes: 2
+    dewclaws: false
+    inward_tilt_deg: 1.5
+    scale: 1.45
+    gradient:   # tips to heel
+      - { offset: 0, color: "#1A1814" }   # boar_black
+      - { offset: 1, color: "#62512F" }   # oak
+  favicon:
+    file: assets/favicon/favicon.svg
+    differences: No ring; the sky circle fills the canvas and the hoof is larger (scale 1.9), so it stays readable at 16 px.
+
+assets:
+  favicon:
+    - { path: favicon.ico, sizes: [16, 32, 48] }
+    - { path: assets/favicon/favicon.svg, type: image/svg+xml }
+    - { path: assets/favicon/favicon-16x16.png, size: 16 }
+    - { path: assets/favicon/favicon-32x32.png, size: 32 }
+    - { path: assets/favicon/apple-touch-icon.png, size: 180, note: Badge on a boar_black background }
+    - { path: assets/favicon/android-chrome-192x192.png, size: 192 }
+    - { path: assets/favicon/android-chrome-512x512.png, size: 512 }
+    - { path: assets/favicon/site.webmanifest }
+  logo:
+    - { path: assets/images/brand/logo-dark.svg, use: On dark backgrounds }
+    - { path: assets/images/brand/logo-light.svg, use: On light backgrounds }
+    - { path: assets/images/brand/logo-dark.png, size: 512 }
+    - { path: assets/images/brand/logo-light.png, size: 512 }
+    - { path: assets/images/brand/lockup-dark.png, size: [1294, 400], use: "Badge with wordmark, for dark backgrounds" }
+    - { path: assets/images/brand/lockup-light.png, size: [1294, 400], use: "Badge with wordmark, for light backgrounds" }
+  social:
+    - { path: assets/images/brand/og-image.png, size: [1200, 630], use: Open Graph / Twitter card }
+    - { path: "Boarlab/brand: social/social-preview.png", size: [1280, 640], use: GitHub repository social preview }
+    - { path: "Boarlab/brand: social/github-avatar.png", size: [1024, 1024], use: GitHub organization avatar }
+  includes:
+    - { path: _includes/favicons.html, use: "Add {% include favicons.html %} to the theme's <head>" }
