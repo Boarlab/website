@@ -1,0 +1,57 @@
+title: Boarlab
+description: "We make Puffer, a music player for your own music server."
+lang: en-US
+email: contact@boarlab.org
+url: https://boarlab.org
+
+# Installed as a gem from GitHub (see Gemfile), so builds don't download it each time.
+theme: jekyll-theme-minimalist
+
+# auto = follow the visitor's OS setting; or force "light" / "dark".
+# Colors come from _data/brand.yml (see assets/css/style.scss).
+color-scheme: auto
+
+# Shown at the top of the sidebar.
+logo: /assets/images/brand/logo-dark.svg
+
+# The theme ships its own _config.yml with demo values (author's email, analytics ID, …).
+# Ignore it entirely so none of them can end up on the site.
+ignore_theme_config: true
+#
+# Analytics: false = none. To enable, set a GA4 measurement ID (G-XXXXXXX).
+google_analytics: false
+show_downloads: false
+
+# Sidebar links. Icons can be Font Awesome tags or inline SVG.
+sidebar:
+  - name: Puffer
+    icon: <i class="fa-solid fa-music"></i>
+    link: https://github.com/Boarlab/puffer
+  - name: GitHub
+    icon: <i class="fa-brands fa-github"></i>
+    link: https://github.com/Boarlab
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jemoji
+
+# Social preview image for every page (jekyll-seo-tag outputs the og:/twitter: tags).
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/brand/og-image.png
+twitter:
+  card: summary_large_image
+
+exclude:
+  - docker-compose.yml
+  - httpd.conf
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - .jekyll-cache/
+  - .sass-cache/
